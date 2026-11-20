@@ -1,0 +1,109 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "slug": "ksiazka-pierwsza",
+      "title": "Tytuł Pierwszej Książki",
+      "shortTitle": "Książka I",
+      "subtitle": "Podtytuł lub motyw przewodni",
+      "cover": "images/cover-book-1.svg",
+      "excerpt": "Zaślepka: krótki opis pierwszej książki. W kilku zdaniach przedstaw fabułę, klimat i bohaterów oraz to, co odróżnia tę powieść od innych. Ten tekst zostanie zastąpiony realnym opisem, gdy książka będzie gotowa.",
+      "details": [
+        {
+          "label": "Data premiery",
+          "value": "DD.MM.RRRR"
+        },
+        {
+          "label": "Wydawnictwo",
+          "value": "Nazwa wydawnictwa"
+        },
+        {
+          "label": "Liczba stron",
+          "value": "000"
+        },
+        {
+          "label": "Format okładki",
+          "value": "miękka"
+        },
+        {
+          "label": "ISBN",
+          "value": "978-83-000000-0-0"
+        },
+        {
+          "label": "Dostępność",
+          "value": "w przygotowaniu"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "ksiazka-druga",
+      "title": "Tytuł Drugiej Książki",
+      "shortTitle": "Książka II",
+      "subtitle": "Podtytuł lub motyw przewodni",
+      "cover": "images/cover-book-2.svg",
+      "excerpt": "Zaślepka: krótki opis drugiej książki. W kilku zdaniach przedstaw fabułę, klimat i bohaterów oraz to, co odróżnia tę powieść od innych. Ten tekst zostanie zastąpiony realnym opisem, gdy książka będzie gotowa.",
+      "details": [
+        {
+          "label": "Data premiery",
+          "value": "DD.MM.RRRR"
+        },
+        {
+          "label": "Wydawnictwo",
+          "value": "Nazwa wydawnictwa"
+        },
+        {
+          "label": "Liczba stron",
+          "value": "000"
+        },
+        {
+          "label": "Format okładki",
+          "value": "twarda"
+        },
+        {
+          "label": "ISBN",
+          "value": "978-83-000000-0-1"
+        },
+        {
+          "label": "Dostępność",
+          "value": "w przygotowaniu"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "ksiazka-trzecia",
+      "title": "Tytuł Trzeciej Książki",
+      "shortTitle": "Książka III",
+      "subtitle": "Podtytuł lub motyw przewodni",
+      "cover": "images/cover-book-3.svg",
+      "excerpt": "Zaślepka: krótki opis trzeciej książki. W kilku zdaniach przedstaw fabułę, klimat i bohaterów oraz to, co odróżnia tę powieść od innych. Ten tekst zostanie zastąpiony realnym opisem, gdy książka będzie gotowa.",
+      "details": [
+        {
+          "label": "Data premiery",
+          "value": "DD.MM.RRRR"
+        },
+        {
+          "label": "Wydawnictwo",
+          "value": "Nazwa wydawnictwa"
+        },
+        {
+          "label": "Liczba stron",
+          "value": "000"
+        },
+        {
+          "label": "Format okładki",
+          "value": "twarda"
+        },
+        {
+          "label": "ISBN",
+          "value": "978-83-000000-0-2"
+        },
+        {
+          "label": "Dostępność",
+          "value": "w przygotowaniu"
+        }
+      ]
+    }
+  ]
+}

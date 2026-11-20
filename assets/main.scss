@@ -1,0 +1,132 @@
+:root {
+  --c-bg: #0e1219;
+  --c-surface: #1a2230;
+  --c-border: #2b3547;
+  --c-border-soft: #232c3c;
+  --c-text: #e9e5dc;
+  --c-text-muted: #9aa5b8;
+  --c-text-faint: #67728a;
+  --c-accent: #b08d57;
+  --c-accent-bright: #d2ae70;
+  --c-accent-soft: rgba(176, 141, 87, 0.14);
+  --font-serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --shadow-lg: 0 24px 60px rgba(5, 8, 14, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  color: var(--c-text);
+  background-color: var(--c-bg);
+  background-image: radial-gradient(1000px 700px at 80% -180px, rgba(43, 58, 87, 0.28), rgba(43, 58, 87, 0));
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--c-text);
+  margin: 0 0 0.6em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+::selection {
+  background: rgba(176, 141, 87, 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1100px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.page {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 4rem;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin: 0 0 1rem;
+}
+
+.page-title {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  margin-bottom: 0.35em;
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--c-text-muted);
+}
+
+.text-link {
+  color: var(--c-accent-bright);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.4);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.text-link:hover {
+  color: var(--c-text);
+  border-color: var(--c-text);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--c-accent);
+  border: 1px solid var(--c-accent);
+  border-radius: 4px;
+  color: #14181f;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.7rem 1.6rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+  background: var(--c-accent-bright);
+  border-color: var(--c-accent-bright);
+  color: #14181f;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

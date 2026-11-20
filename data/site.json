@@ -1,0 +1,15 @@
+{
+  "author": {
+    "name": "Imię Nazwisko",
+    "photo": "images/author-photo.svg",
+    "shortBio": "Zaślepka: krótkie bio autora. Uzupełnij ten tekst realną informacją o sobie — kim jesteś, o czym piszesz i co wyróżnia twoją twórczość. Skąd pochodzisz, co studiowałeś, kiedy wydano twoją debiutancką książkę i jakie tematy podejmujesz w swojej prozie. Ten akapit powinien być zwięzły — dwa do czterech zdań wystarczą na stronę główną.",
+    "socials": [
+      { "name": "Facebook", "url": "https://www.facebook.com/", "icon": "facebook" },
+      { "name": "Instagram", "url": "https://www.instagram.com/", "icon": "instagram" },
+      { "name": "X", "url": "https://x.com/", "icon": "x" }
+    ]
+  },
+  "contact": {
+    "intro": "Zaślepka: zachęta do kontaktu. Napisz, jeśli chcesz porozmawiać o książkach, współpracy, publikacji, spotkaniach autorskich lub recenzjach."
+  }
+}
