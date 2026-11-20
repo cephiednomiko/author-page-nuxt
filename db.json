@@ -2,24 +2,24 @@
   "books": [
     {
       "id": 1,
-      "slug": "ksiazka-pierwsza",
-      "title": "Tytuł Pierwszej Książki",
-      "shortTitle": "Książka I",
-      "subtitle": "Podtytuł lub motyw przewodni",
-      "cover": "images/cover-book-1.svg",
-      "excerpt": "Zaślepka: krótki opis pierwszej książki. W kilku zdaniach przedstaw fabułę, klimat i bohaterów oraz to, co odróżnia tę powieść od innych. Ten tekst zostanie zastąpiony realnym opisem, gdy książka będzie gotowa.",
+      "slug": "Opiekun",
+      "title": "Opiekun",
+      "shortTitle": "Opiekun",
+      "subtitle": "Horror, fantasy, dziki zachód",
+      "cover": "images/miniaturka_opiekun.jpg",
+      "excerpt": "Świat wokół wydawał się obcy i nieposkromiony. Mroczne lasy skrywały tajemnice, a osadnicy obawiali się przemierzać dzikie ostępy. Wierzyli, że w dziczy wciąż czaiło się zło. Piotr - pastor prowadzący ochronkę dla sierot, starał się racjonalnie oceniać otaczający go świat. Jednak jego poglądy zostały poddane próbie, gdy spotkał Anę, dziewczynkę nad którą zdawało się ciążyć okrutne fatum. Opiekun to fantasy z elementami horroru, gdzie akcja rozgrywa się czasach pierwszych osadników na Dzikim Zachodzie.",
       "details": [
         {
           "label": "Data premiery",
-          "value": "DD.MM.RRRR"
+          "value": "09.10.2025"
         },
         {
           "label": "Wydawnictwo",
-          "value": "Nazwa wydawnictwa"
+          "value": "Własne"
         },
         {
           "label": "Liczba stron",
-          "value": "000"
+          "value": "210"
         },
         {
           "label": "Format okładki",
@@ -31,34 +31,34 @@
         },
         {
           "label": "Dostępność",
-          "value": "w przygotowaniu"
+          "value": "Dostępna"
         }
       ]
     },
     {
       "id": 2,
-      "slug": "ksiazka-druga",
-      "title": "Tytuł Drugiej Książki",
-      "shortTitle": "Książka II",
-      "subtitle": "Podtytuł lub motyw przewodni",
-      "cover": "images/cover-book-2.svg",
-      "excerpt": "Zaślepka: krótki opis drugiej książki. W kilku zdaniach przedstaw fabułę, klimat i bohaterów oraz to, co odróżnia tę powieść od innych. Ten tekst zostanie zastąpiony realnym opisem, gdy książka będzie gotowa.",
+      "slug": "przeklenstwa-artura",
+      "title": "Przekleństwa Artura",
+      "shortTitle": "Przekleństwa Artura",
+      "subtitle": "Urban fantasy, XIX wiek",
+      "cover": "images/przeklenstwa-mini.jpg",
+      "excerpt": "Artur to tajemniczy mężczyzna, który wraz z dwójką towarzyszy rozwiązuje problemy związane z istotami nieludzkimi. W portowym mieście Alania, w którym ludzie żyją obok istot nieludzkich, Artur staje przed wyzwaniem, które wymaga od niego nie tylko sprytu i odwagi, ale także zrozumienia dla istot, które są często niezrozumiane przez społeczeństwo. Przekleństwa Artura to opowieść o przyjaźni, lojalności i walce z własnymi demonami w świecie pełnym magii i tajemnic.",
       "details": [
         {
           "label": "Data premiery",
-          "value": "DD.MM.RRRR"
+          "value": "TBD"
         },
         {
           "label": "Wydawnictwo",
-          "value": "Nazwa wydawnictwa"
+          "value": "Własne"
         },
         {
           "label": "Liczba stron",
-          "value": "000"
+          "value": "350"
         },
         {
           "label": "Format okładki",
-          "value": "twarda"
+          "value": "miękka"
         },
         {
           "label": "ISBN",
@@ -72,28 +72,28 @@
     },
     {
       "id": 3,
-      "slug": "ksiazka-trzecia",
-      "title": "Tytuł Trzeciej Książki",
-      "shortTitle": "Książka III",
-      "subtitle": "Podtytuł lub motyw przewodni",
+      "slug": "koszmary-artura",
+      "title": "Koszmary Artura",
+      "shortTitle": "Koszmary Artura",
+      "subtitle": "Urban fantasy, XIX wiek",
       "cover": "images/cover-book-3.svg",
-      "excerpt": "Zaślepka: krótki opis trzeciej książki. W kilku zdaniach przedstaw fabułę, klimat i bohaterów oraz to, co odróżnia tę powieść od innych. Ten tekst zostanie zastąpiony realnym opisem, gdy książka będzie gotowa.",
+      "excerpt": "Kontynuacja przygód Artura i jego towarzyszy. Tym razem przyjdzie im się zmierzyć z tajemniczą przypadłością, która dotyka mieszkańców stolicy Sytry. Próbując pomóc chorym, jednocześnie starają się odkryć miejsce pobytu groźnego alchemika.",
       "details": [
         {
           "label": "Data premiery",
-          "value": "DD.MM.RRRR"
+          "value": "TBD"
         },
         {
           "label": "Wydawnictwo",
-          "value": "Nazwa wydawnictwa"
+          "value": "Własne"
         },
         {
           "label": "Liczba stron",
-          "value": "000"
+          "value": "320"
         },
         {
           "label": "Format okładki",
-          "value": "twarda"
+          "value": "miękka"
         },
         {
           "label": "ISBN",
