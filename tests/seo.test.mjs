@@ -9,12 +9,15 @@ import { after, before, test } from 'node:test'
 const { books } = JSON.parse(readFileSync(new URL('../db.json', import.meta.url), 'utf8'))
 let apiAvailable = true
 let apiBooks = books
+let apiStatus = 200
+let apiRequests = 0
 const api = createServer((request, response) => {
+  if (request.url === '/books') apiRequests++
   if (request.url !== '/books' || !apiAvailable) {
     response.writeHead(503).end()
     return
   }
-  response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(apiBooks))
+  response.writeHead(apiStatus, { 'Content-Type': 'application/json' }).end(JSON.stringify(apiBooks))
 })
 let server
 let baseUrl
@@ -83,6 +86,33 @@ test('strony indeksowalne mają różne tytuły i opisy w HTML SSR', async () =>
   assert.equal(descriptions.size, pages.length)
 })
 
+test('stan Pinia zawiera książki w payloadzie SSR i jest izolowany między żądaniami', async () => {
+  const { parse } = await import('devalue')
+  const readState = async () => {
+    const response = await fetch(baseUrl)
+    const html = await response.text()
+    const payload = html.match(/<script type="application\/json"[^>]*id="__NUXT_DATA__"[^>]*>(.*?)<\/script>/)?.[1]
+    assert.ok(payload)
+    return parse(payload, { ShallowReactive: (value) => value, Reactive: (value) => value }).pinia.books
+  }
+
+  const previousRequests = apiRequests
+  const first = await readState()
+  assert.deepEqual(first.books, books)
+  assert.equal(first.loaded, true)
+  assert.equal(apiRequests - previousRequests, 1)
+
+  apiBooks = []
+  try {
+    const second = await readState()
+    assert.deepEqual(second.books, [])
+    assert.equal(second.loaded, true)
+    assert.equal(apiRequests - previousRequests, 2)
+  } finally {
+    apiBooks = books
+  }
+})
+
 test('nieznana książka zwraca HTTP 404 i czytelny, nieindeksowalny ekran błędu', async () => {
   const response = await fetch(`${baseUrl}/ksiazka/nieznana-ksiazka`, {
     headers: { Accept: 'text/html' },
@@ -124,6 +154,17 @@ test('pusta lista książek pozostaje prawidłową odpowiedzią', async () => {
     assert.equal(response.status, 404)
   } finally {
     apiBooks = books
+  }
+})
+
+test('odpowiedź HTTP z błędem nie zapisuje poprawnie wyglądających danych w stanie', async () => {
+  apiStatus = 500
+  try {
+    const response = await fetch(`${baseUrl}/ksiazka/${books[0].slug}`)
+    assert.equal(response.status, 503)
+    assert.match(await response.text(), /Nie udało się pobrać danych książki/)
+  } finally {
+    apiStatus = 200
   }
 })
 

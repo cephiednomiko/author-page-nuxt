@@ -27,8 +27,11 @@
 </template>
 
 <script setup>
+import { storeToRefs } from 'pinia'
+
 const route = useRoute()
-const { data: books, error } = await useBooks()
+const { books } = storeToRefs(useBooksStore())
+const { error } = await useBooks()
 const book = computed(() => books.value?.find((entry) => entry.slug === route.params.slug))
 
 if (error.value) {

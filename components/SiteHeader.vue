@@ -17,9 +17,11 @@
 </template>
 
 <script setup>
+import { storeToRefs } from 'pinia'
 import site from '~/data/site.json'
 
-const { data: books } = await useBooks()
+const { books } = storeToRefs(useBooksStore())
+await useBooks()
 
 const navItems = computed(() => [
   ...books.value.map((book) => ({

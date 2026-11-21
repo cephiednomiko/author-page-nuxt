@@ -27,6 +27,7 @@
 </template>
 
 <script setup>
+import { storeToRefs } from 'pinia'
 import site from '~/data/site.json'
 
 useSeoMeta({
@@ -34,7 +35,8 @@ useSeoMeta({
   description: `${site.author.name} — poznaj autorkę opowieści z elementami fantastyki i odkryj jej książki.`,
 })
 
-const { data: books, pending, error } = await useBooks()
+const { books } = storeToRefs(useBooksStore())
+const { pending, error } = await useBooks()
 </script>
 
 <style lang="scss" scoped>

@@ -1,9 +1,13 @@
 # author-page-nuxt
 
 Strona autorska w Nuxt 3 (migracja z Vue CLI). Dane książek są pobierane z API
-(`GET /books`), na razie z `json-server` na podstawie `db.json`. Odpowiedź
-musi być tablicą książek zgodną z modelem w `types/book.ts`; błędny format jest
-traktowany jak błąd pobierania danych.
+(`GET /books`), na razie z `json-server` na podstawie `db.json`. Serwis
+`services/books.ts` używa Axios do pobierania i walidacji odpowiedzi API.
+Odpowiedź musi być tablicą książek zgodną z modelem w `types/book.ts`; błędny format jest
+traktowany jak błąd pobierania danych. Książki są przechowywane w stanie Pinia,
+który jest przesyłany z SSR do przeglądarki i współdzielony przez widoki. Dane
+są pobierane raz dla instancji aplikacji (również dla pustej listy); po błędzie
+kolejne wejście do widoku ponawia próbę.
 
 ```
 npm install
