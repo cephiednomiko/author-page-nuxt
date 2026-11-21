@@ -2,7 +2,10 @@
   <section class="page container">
     <div class="profile">
       <figure class="profile__photo">
-        <img :src="assetUrl(site.author.photo)" :alt="'Zdjęcie: ' + site.author.name" />
+        <img
+          :src="assetUrl(site.author.photo)"
+          :alt="'Zdjęcie: ' + site.author.name"
+        />
       </figure>
       <div class="profile__info">
         <p class="eyebrow">Profil autora</p>
@@ -27,16 +30,16 @@
 </template>
 
 <script setup>
-import { storeToRefs } from 'pinia'
-import site from '~/data/site.json'
+import { storeToRefs } from 'pinia';
+import site from '~/data/site.json';
 
 useSeoMeta({
   title: site.author.name,
   description: `${site.author.name} — poznaj autorkę opowieści z elementami fantastyki i odkryj jej książki.`,
-})
+});
 
-const { books } = storeToRefs(useBooksStore())
-const { pending, error } = await useBooks()
+const { books } = storeToRefs(useBooksStore());
+const { pending, error } = await useBooks();
 </script>
 
 <style lang="scss" scoped>

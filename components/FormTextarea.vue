@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-const model = defineModel<string>({ required: true })
+const model = defineModel<string>({ required: true });
 </script>
 
 <style lang="scss" scoped>

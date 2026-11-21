@@ -23,8 +23,7 @@ const ICONS = {
   x: [
     'M17.2 3h3.3l-7.2 8.24L21.5 21h-6.63l-5.2-6.8L4 21H.7l7.7-8.8L.5 3h6.8l4.7 6.22L17.2 3zm-1.16 16.1h1.83L6.63 4.8h-1.97l11.38 14.3z',
   ],
-}
-
+};
 </script>
 
 <script setup>
@@ -34,7 +33,7 @@ const props = defineProps({
     required: true,
     validator: (value) => value in ICONS,
   },
-})
+});
 
-const paths = computed(() => ICONS[props.icon] || [])
+const paths = computed(() => ICONS[props.icon] || []);
 </script>

@@ -53,4 +53,3 @@ zachowania widoków.
   tryb ograniczonego ruchu oraz scenariusze sukcesu i błędu formularza.
 - Projekt nie definiuje obecnie skryptów testów ani lintowania w `package.json`;
   dodać testy ukierunkowane na powyższe zachowania przy realizacji tych zmian.
-

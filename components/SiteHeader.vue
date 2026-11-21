@@ -1,7 +1,9 @@
 <template>
   <header class="site-header">
     <div class="container site-header__inner">
-      <NuxtLink class="site-header__brand" to="/">{{ site.author.name }}</NuxtLink>
+      <NuxtLink class="site-header__brand" to="/">{{
+        site.author.name
+      }}</NuxtLink>
       <nav class="site-header__nav" aria-label="Nawigacja główna">
         <NuxtLink
           v-for="item in navItems"
@@ -17,11 +19,11 @@
 </template>
 
 <script setup>
-import { storeToRefs } from 'pinia'
-import site from '~/data/site.json'
+import { storeToRefs } from 'pinia';
+import site from '~/data/site.json';
 
-const { books } = storeToRefs(useBooksStore())
-await useBooks()
+const { books } = storeToRefs(useBooksStore());
+await useBooks();
 
 const navItems = computed(() => [
   ...books.value.map((book) => ({
@@ -29,7 +31,7 @@ const navItems = computed(() => [
     label: book.shortTitle,
   })),
   { to: '/kontakt', label: 'Kontakt' },
-])
+]);
 </script>
 
 <style lang="scss" scoped>

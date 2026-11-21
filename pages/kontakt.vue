@@ -25,13 +25,17 @@
           required
         />
         <p v-if="errors.length" class="contact__errors" role="alert">
-          <span v-for="error in errors" :key="error" class="contact__error-item">
+          <span
+            v-for="error in errors"
+            :key="error"
+            class="contact__error-item"
+          >
             {{ error }}
           </span>
         </p>
         <button class="button" type="submit" :disabled="sending">
           {{ sending ? 'Wysyłanie…' : 'Wyślij wiadomość' }}
-          </button>
+        </button>
         <p v-if="sent" class="contact__sent" role="status">
           Dziękuję za wiadomość!
           <span v-if="!web3formsConfigured">
@@ -42,9 +46,7 @@
         <p v-else-if="failed" class="contact__failed" role="alert">
           Nie udało się wysłać wiadomości — spróbuj ponownie za chwilę.
         </p>
-        <p v-else class="contact__hint">
-          Pola e-mail i wiadomość są wymagane.
-        </p>
+        <p v-else class="contact__hint">Pola e-mail i wiadomość są wymagane.</p>
         <input type="hidden" name="bot-field" value="true" />
       </form>
     </div>
@@ -52,44 +54,44 @@
 </template>
 
 <script setup>
-import site from '~/data/site.json'
+import site from '~/data/site.json';
 
-defineOptions({ name: 'ContactView' })
+defineOptions({ name: 'ContactView' });
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
-useSeoMeta({ title: 'Kontakt', description: site.contact.intro })
-const accessKey = useRuntimeConfig().public.web3formsAccessKey || ''
-const web3formsConfigured = computed(() => accessKey.length > 0)
-const form = reactive({ email: '', message: '' })
-const errors = ref([])
-const sending = ref(false)
-const sent = ref(false)
-const failed = ref(false)
+useSeoMeta({ title: 'Kontakt', description: site.contact.intro });
+const accessKey = useRuntimeConfig().public.web3formsAccessKey || '';
+const web3formsConfigured = computed(() => accessKey.length > 0);
+const form = reactive({ email: '', message: '' });
+const errors = ref([]);
+const sending = ref(false);
+const sent = ref(false);
+const failed = ref(false);
 
 function validate() {
-  const errors = []
-  if (!form.email) errors.push('Podaj swój adres e-mail.')
+  const errors = [];
+  if (!form.email) errors.push('Podaj swój adres e-mail.');
   if (form.email && !EMAIL_RE.test(form.email)) {
-    errors.push('Podaj poprawny adres e-mail, np. jan.kowalski@example.com.')
+    errors.push('Podaj poprawny adres e-mail, np. jan.kowalski@example.com.');
   }
   if (!form.message) {
-    errors.push('Treść wiadomości nie może być pusta.')
+    errors.push('Treść wiadomości nie może być pusta.');
   }
-  return errors
+  return errors;
 }
 
 async function onSubmit() {
-  errors.value = validate()
-  if (errors.value.length) return
-  sent.value = false
-  failed.value = false
-  sending.value = true
+  errors.value = validate();
+  if (errors.value.length) return;
+  sent.value = false;
+  failed.value = false;
+  sending.value = true;
   try {
     if (!web3formsConfigured.value) {
       // Tryb demo: brak klucza Web3Forms w .env — symulacja lokalna.
-      await new Promise((resolve) => setTimeout(resolve, 600))
+      await new Promise((resolve) => setTimeout(resolve, 600));
     } else {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
@@ -101,18 +103,19 @@ async function onSubmit() {
           email: form.email,
           message: form.message,
         }),
-      })
-      if (!response.ok) throw new Error('Nieudana odpowiedź serwera.')
-      const result = await response.json()
-      if (result?.success !== true) throw new Error('Nie udało się wysłać wiadomości.')
+      });
+      if (!response.ok) throw new Error('Nieudana odpowiedź serwera.');
+      const result = await response.json();
+      if (result?.success !== true)
+        throw new Error('Nie udało się wysłać wiadomości.');
     }
-    sent.value = true
-    form.email = ''
-    form.message = ''
+    sent.value = true;
+    form.email = '';
+    form.message = '';
   } catch {
-    failed.value = true
+    failed.value = true;
   } finally {
-    sending.value = false
+    sending.value = false;
   }
 }
 </script>

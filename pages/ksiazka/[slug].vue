@@ -8,7 +8,9 @@
       <div class="book__info">
         <p class="eyebrow">Książka</p>
         <h1 class="page-title">{{ book.title }}</h1>
-        <p v-if="book.subtitle" class="lead book__subtitle">{{ book.subtitle }}</p>
+        <p v-if="book.subtitle" class="lead book__subtitle">
+          {{ book.subtitle }}
+        </p>
         <p class="book__excerpt">{{ book.excerpt }}</p>
         <table class="book__details">
           <caption class="book__details-caption">
@@ -23,37 +25,43 @@
         </table>
       </div>
     </div>
-    <BookComments v-if="!error && book" :key="book.slug" :book-slug="book.slug" />
+    <BookComments
+      v-if="!error && book"
+      :key="book.slug"
+      :book-slug="book.slug"
+    />
   </section>
 </template>
 
 <script setup>
-import { storeToRefs } from 'pinia'
+import { storeToRefs } from 'pinia';
 
-const route = useRoute()
-const { books } = storeToRefs(useBooksStore())
-const { error } = await useBooks()
-const book = computed(() => books.value?.find((entry) => entry.slug === route.params.slug))
+const route = useRoute();
+const { books } = storeToRefs(useBooksStore());
+const { error } = await useBooks();
+const book = computed(() =>
+  books.value?.find((entry) => entry.slug === route.params.slug),
+);
 
 if (error.value) {
-  const event = useRequestEvent()
-  if (event) setResponseStatus(event, 503)
+  const event = useRequestEvent();
+  if (event) setResponseStatus(event, 503);
 } else if (!book.value) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Book not found',
     fatal: import.meta.client,
-  })
+  });
 }
 
 useSeoMeta({
   title: () => book.value?.title ?? 'Książka',
   description: () => {
-    if (!book.value?.excerpt) return undefined
-    const excerpt = book.value.excerpt.trim().replace(/\s+/g, ' ')
-    return excerpt.split(/(?<=[.!?])\s+/, 1)[0]
+    if (!book.value?.excerpt) return undefined;
+    const excerpt = book.value.excerpt.trim().replace(/\s+/g, ' ');
+    return excerpt.split(/(?<=[.!?])\s+/, 1)[0];
   },
-})
+});
 </script>
 
 <style lang="scss" scoped>

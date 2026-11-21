@@ -21,4 +21,4 @@ export default defineNuxtConfig({
       web3formsAccessKey: '',
     },
   },
-})
+});

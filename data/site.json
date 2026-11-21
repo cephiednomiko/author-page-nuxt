@@ -4,8 +4,16 @@
     "photo": "images/AnnaChrustowska.jpg",
     "shortBio": "Z wykształcenia jestem magistrem geografii Wydziału Nauk Geograficznych Uniwersytetu Łódzkiego. Obecnie jednak pracuję w branży IT jako programista. Prywatnie mieszkam w Łodzi wraz z mężem, dwójką dzieci oraz dwoma kotami. Pisaniem zajmuję się od dzieciństwa i jest to moja wielka pasja. Tworzę opowieści z różnych gatunków, ale zazwyczaj zawierają one elementy fantastyczne – czasami drobne, a czasami całość utrzymana jest wręcz w bajkowym klimacie. Poza książkami uwielbiam zajmować się ogrodem oraz podróżować po Polsce i świecie.",
     "socials": [
-      { "name": "Facebook", "url": "https://www.facebook.com/", "icon": "facebook" },
-      { "name": "Instagram", "url": "https://www.instagram.com/", "icon": "instagram" },
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/",
+        "icon": "facebook"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/",
+        "icon": "instagram"
+      },
       { "name": "X", "url": "https://x.com/", "icon": "x" }
     ]
   },

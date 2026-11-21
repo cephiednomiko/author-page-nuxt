@@ -11,9 +11,16 @@
 </template>
 
 <script setup>
-import site from '~/data/site.json'
+import site from '~/data/site.json';
 
-const copyright = computed(() => '© ' + new Date().getFullYear() + ' ' + site.author.name + '. Wszystkie prawa zastrzeżone.')
+const copyright = computed(
+  () =>
+    '© ' +
+    new Date().getFullYear() +
+    ' ' +
+    site.author.name +
+    '. Wszystkie prawa zastrzeżone.',
+);
 </script>
 
 <style lang="scss" scoped>

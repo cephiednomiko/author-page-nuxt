@@ -1,6 +1,6 @@
-import { defineStore } from 'pinia'
-import { getBooks } from '../services/books'
-import type { Book } from '../types/book'
+import { defineStore } from 'pinia';
+import { getBooks } from '../services/books';
+import type { Book } from '../types/book';
 
 export const useBooksStore = defineStore('books', {
   state: () => ({
@@ -9,11 +9,11 @@ export const useBooksStore = defineStore('books', {
   }),
   actions: {
     async fetchBooks(apiUrl: string) {
-      if (this.loaded) return true
+      if (this.loaded) return true;
 
-      this.books = await getBooks(apiUrl)
-      this.loaded = true
-      return true
+      this.books = await getBooks(apiUrl);
+      this.loaded = true;
+      return true;
     },
   },
-})
+});

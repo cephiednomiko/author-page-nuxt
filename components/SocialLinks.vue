@@ -9,14 +9,16 @@
         :aria-label="social.name"
       >
         <SocialIcon :icon="social.icon || social.name.toLowerCase()" />
-        <span v-if="showLabels" class="social-links__label">{{ social.name }}</span>
+        <span v-if="showLabels" class="social-links__label">{{
+          social.name
+        }}</span>
       </a>
     </li>
   </ul>
 </template>
 
 <script setup>
-import SocialIcon from '~/components/SocialIcon.vue'
+import SocialIcon from '~/components/SocialIcon.vue';
 
 defineProps({
   socials: {
@@ -31,7 +33,7 @@ defineProps({
     type: Boolean,
     default: false,
   },
-})
+});
 </script>
 
 <style lang="scss" scoped>
@@ -59,7 +61,10 @@ defineProps({
     border: 1px solid var(--c-border);
     border-radius: 4px;
     padding: 0.45rem 0.8rem;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
