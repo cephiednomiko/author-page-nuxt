@@ -15,27 +15,23 @@
   </ul>
 </template>
 
-<script>
+<script setup>
 import SocialIcon from '~/components/SocialIcon.vue'
 
-export default {
-  name: 'SocialLinks',
-  components: { SocialIcon },
-  props: {
-    socials: {
-      type: Array,
-      required: true,
-    },
-    stacked: {
-      type: Boolean,
-      default: false,
-    },
-    showLabels: {
-      type: Boolean,
-      default: false,
-    },
+defineProps({
+  socials: {
+    type: Array,
+    required: true,
   },
-}
+  stacked: {
+    type: Boolean,
+    default: false,
+  },
+  showLabels: {
+    type: Boolean,
+    default: false,
+  },
+})
 </script>
 
 <style lang="scss" scoped>
@@ -64,6 +60,10 @@ export default {
     border-radius: 4px;
     padding: 0.45rem 0.8rem;
     transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
     &:hover,
     &:focus-visible {

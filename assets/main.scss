@@ -130,3 +130,10 @@ p {
   opacity: 0.6;
   cursor: default;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .text-link,
+  .button {
+    transition: none;
+  }
+}

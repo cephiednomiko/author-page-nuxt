@@ -29,7 +29,10 @@
 <script setup>
 import site from '~/data/site.json'
 
-useHead({ title: 'Profil autora' })
+useSeoMeta({
+  title: site.author.name,
+  description: `${site.author.name} — poznaj autorkę opowieści z elementami fantastyki i odkryj jej książki.`,
+})
 
 const { data: books, pending, error } = await useBooks()
 </script>

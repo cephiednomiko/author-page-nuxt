@@ -25,19 +25,16 @@ const ICONS = {
   ],
 }
 
-export default {
-  name: 'SocialIcon',
-  props: {
-    icon: {
-      type: String,
-      required: true,
-      validator: (value) => value in ICONS,
-    },
+</script>
+
+<script setup>
+const props = defineProps({
+  icon: {
+    type: String,
+    required: true,
+    validator: (value) => value in ICONS,
   },
-  computed: {
-    paths() {
-      return ICONS[this.icon] || []
-    },
-  },
-}
+})
+
+const paths = computed(() => ICONS[props.icon] || [])
 </script>

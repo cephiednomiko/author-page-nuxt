@@ -10,22 +10,10 @@
   </footer>
 </template>
 
-<script>
+<script setup>
 import site from '~/data/site.json'
 
-export default {
-  name: 'SiteFooter',
-  data() {
-    return {
-      site,
-    }
-  },
-  computed: {
-    copyright() {
-      return '© ' + new Date().getFullYear() + ' ' + site.author.name + '. Wszystkie prawa zastrzeżone.'
-    },
-  },
-}
+const copyright = computed(() => '© ' + new Date().getFullYear() + ' ' + site.author.name + '. Wszystkie prawa zastrzeżone.')
 </script>
 
 <style lang="scss" scoped>

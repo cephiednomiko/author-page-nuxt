@@ -53,84 +53,69 @@
   </section>
 </template>
 
-<script>
+<script setup>
 import site from '~/data/site.json'
+
+defineOptions({ name: 'ContactView' })
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
 
-export default {
-  name: 'ContactView',
-  setup() {
-    useHead({ title: 'Kontakt' })
-    const accessKey = useRuntimeConfig().public.web3formsAccessKey || ''
-    return { accessKey }
-  },
-  data() {
-    return {
-      site,
-      form: {
-        email: '',
-        message: '',
-      },
-      errors: [],
-      sending: false,
-      sent: false,
-      failed: false,
+useSeoMeta({ title: 'Kontakt', description: site.contact.intro })
+const accessKey = useRuntimeConfig().public.web3formsAccessKey || ''
+const web3formsConfigured = computed(() => accessKey.length > 0)
+const form = reactive({ email: '', message: '' })
+const errors = ref([])
+const sending = ref(false)
+const sent = ref(false)
+const failed = ref(false)
+
+function validate() {
+  const errors = []
+  if (!form.email) errors.push('Podaj swój adres e-mail.')
+  if (form.email && !EMAIL_RE.test(form.email)) {
+    errors.push('Podaj poprawny adres e-mail, np. jan.kowalski@example.com.')
+  }
+  if (!form.message) {
+    errors.push('Treść wiadomości nie może być pusta.')
+  }
+  return errors
+}
+
+async function onSubmit() {
+  errors.value = validate()
+  if (errors.value.length) return
+  sent.value = false
+  failed.value = false
+  sending.value = true
+  try {
+    if (!web3formsConfigured.value) {
+      // Tryb demo: brak klucza Web3Forms w .env — symulacja lokalna.
+      await new Promise((resolve) => setTimeout(resolve, 600))
+    } else {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: 'Wiadomość ze strony autorskiej',
+          from_name: 'Strona autorska',
+          email: form.email,
+          message: form.message,
+        }),
+      })
+      if (!response.ok) throw new Error('Nieudana odpowiedź serwera.')
+      const result = await response.json()
+      if (result?.success !== true) throw new Error('Nie udało się wysłać wiadomości.')
     }
-  },
-  computed: {
-    web3formsConfigured() {
-      return this.accessKey.length > 0
-    },
-  },
-  methods: {
-    validate() {
-      const errors = []
-      if (!this.form.email) errors.push('Podaj swój adres e-mail.')
-      if (this.form.email && !EMAIL_RE.test(this.form.email)) {
-        errors.push('Podaj poprawny adres e-mail, np. jan.kowalski@example.com.')
-      }
-      if (!this.form.message) {
-        errors.push('Treść wiadomości nie może być pusta.')
-      }
-      return errors
-    },
-    async onSubmit() {
-      this.errors = this.validate()
-      if (this.errors.length) return
-      this.sent = false
-      this.failed = false
-      this.sending = true
-      try {
-        if (!this.web3formsConfigured) {
-          // Tryb demo: brak klucza Web3Forms w .env — symulacja lokalna.
-          await new Promise((resolve) => setTimeout(resolve, 600))
-        } else {
-          const response = await fetch(WEB3FORMS_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              access_key: this.accessKey,
-              subject: 'Wiadomość ze strony autorskiej',
-              from_name: 'Strona autorska',
-              email: this.form.email,
-              message: this.form.message,
-            }),
-          })
-          const result = await response.json()
-          if (!result.success) throw new Error(result.message)
-        }
-        this.sent = true
-        this.form.email = ''
-        this.form.message = ''
-      } catch {
-        this.failed = true
-      } finally {
-        this.sending = false
-      }
-    },
-  },
+    sent.value = true
+    form.email = ''
+    form.message = ''
+  } catch {
+    failed.value = true
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 
@@ -167,8 +152,11 @@ export default {
     }
 
     &:focus {
-      outline: none;
       border-color: var(--c-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
 
     &--textarea {

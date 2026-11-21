@@ -86,6 +86,13 @@ const navItems = computed(() => [
       transition: right 0.25s ease;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      &::after {
+        transition: none;
+      }
+    }
+
     &:hover,
     &:focus-visible {
       color: var(--c-text);

@@ -7,6 +7,8 @@
     "dev": "nuxt dev",
     "api": "json-server --watch db.json --port 3000",
     "build": "nuxt build",
+    "test:seo": "node --test tests/seo.test.mjs",
+    "test:contact": "node --test tests/contact.test.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"

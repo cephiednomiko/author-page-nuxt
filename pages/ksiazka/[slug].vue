@@ -1,7 +1,6 @@
 <template>
   <section class="page container">
-    <p v-if="loading" class="lead">Ładowanie…</p>
-    <p v-else-if="error" class="lead">Nie udało się pobrać danych książki.</p>
+    <p v-if="error" class="lead">Nie udało się pobrać danych książki.</p>
     <div v-else-if="book" class="book">
       <figure class="book__cover">
         <img :src="assetUrl(book.cover)" :alt="'Okładka: ' + book.title" />
@@ -24,23 +23,33 @@
         </table>
       </div>
     </div>
-    <div v-else class="book-missing">
-      <h1 class="page-title">Nie znaleziono książki</h1>
-      <p class="lead">
-        Nie mamy strony dla tej pozycji. Wróć na profil autora i wybierz jedną z
-        dostępnych książek.
-      </p>
-    </div>
   </section>
 </template>
 
 <script setup>
 const route = useRoute()
-const { data: books, pending: loading, error } = await useBooks()
+const { data: books, error } = await useBooks()
+const book = computed(() => books.value?.find((entry) => entry.slug === route.params.slug))
 
-const book = computed(() => books.value.find((b) => b.slug === route.params.slug))
+if (error.value) {
+  const event = useRequestEvent()
+  if (event) setResponseStatus(event, 503)
+} else if (!book.value) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'Book not found',
+    fatal: import.meta.client,
+  })
+}
 
-useHead(() => ({ title: book.value?.title ?? 'Nie znaleziono książki' }))
+useSeoMeta({
+  title: () => book.value?.title ?? 'Książka',
+  description: () => {
+    if (!book.value?.excerpt) return undefined
+    const excerpt = book.value.excerpt.trim().replace(/\s+/g, ' ')
+    return excerpt.split(/(?<=[.!?])\s+/, 1)[0]
+  },
+})
 </script>
 
 <style lang="scss" scoped>
