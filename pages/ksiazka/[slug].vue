@@ -23,6 +23,7 @@
         </table>
       </div>
     </div>
+    <BookComments v-if="!error && book" :key="book.slug" :book-slug="book.slug" />
   </section>
 </template>
 

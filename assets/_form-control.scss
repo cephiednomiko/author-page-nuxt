@@ -1,0 +1,21 @@
+@mixin control {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  color: var(--c-text);
+  border-radius: 4px;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: var(--c-text-faint);
+  }
+
+  &:focus {
+    border-color: var(--c-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

@@ -19,4 +19,17 @@ Konfiguracja w `.env`: `NUXT_PUBLIC_API_URL`, `NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
 Build: `npm run build` (SSR) lub `npm run generate` (API musi działać podczas generowania).
 Po buildzie SSR uruchom `npm run test:seo`, aby sprawdzić metadane i statusy stron
 książek z lokalnym testowym API. Testy obsługi formularza kontaktowego uruchom
-przez `npm run test:contact`.
+przez `npm run test:contact`, a testy komentarzy przez `npm run test:comments` (po buildzie).
+
+Pola `FormInput` i `FormTextarea` w `components/` obsługują `v-model` oraz
+standardowe atrybuty HTML, takie jak `id`, `name`, `required` i `placeholder`.
+Etykietę pola należy powiązać z jego `id`.
+
+Komentarze książek są pobierane z `GET /comments?bookSlug=...` i zapisywane
+przez `POST /comments`. `json-server` utrwala je w tablicy `comments` w `db.json`;
+serwer API musi działać i mieć możliwość zapisu tego pliku. Ocena jest liczbą
+od 1 do 5, a komentarze są powiązane ze slugiem książki. Store Pinia przechowuje
+komentarze osobno dla każdej książki. Przy statycznym generowaniu aplikacji
+komentarze widoczne w wygenerowanym HTML odpowiadają stanowi z czasu generowania.
+`json-server` jest rozwiązaniem demonstracyjnym: nie zapewnia moderacji ani
+walidacji zapisu po stronie serwera i nie powinien być udostępniany publicznie.

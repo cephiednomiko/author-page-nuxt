@@ -86,6 +86,15 @@ test('strony indeksowalne mają różne tytuły i opisy w HTML SSR', async () =>
   assert.equal(descriptions.size, pages.length)
 })
 
+test('formularz kontaktowy renderuje nazwane i wymagane pola w SSR', async () => {
+  const response = await fetch(`${baseUrl}/kontakt`)
+  const html = await response.text()
+  assert.match(html, /<label[^>]*for="email"[^>]*>Twój e-mail<\/label>/)
+  assert.match(html, /<input\b(?=[^>]*id="email")(?=[^>]*type="email")(?=[^>]*name="email")(?=[^>]*autocomplete="email")(?=[^>]*\brequired\b)[^>]*>/)
+  assert.match(html, /<label[^>]*for="message"[^>]*>Wiadomość<\/label>/)
+  assert.match(html, /<textarea\b(?=[^>]*id="message")(?=[^>]*name="message")(?=[^>]*rows="6")(?=[^>]*\brequired\b)[^>]*>/)
+})
+
 test('stan Pinia zawiera książki w payloadzie SSR i jest izolowany między żądaniami', async () => {
   const { parse } = await import('devalue')
   const readState = async () => {

@@ -105,5 +105,35 @@
         }
       ]
     }
+  ],
+  "comments": [
+    {
+      "bookSlug": "przeklenstwa-artura",
+      "author": "Ania",
+      "content": "test",
+      "rating": 4,
+      "id": 1
+    },
+    {
+      "bookSlug": "przeklenstwa-artura",
+      "author": "bbbb",
+      "content": "sefrwrefew",
+      "rating": 5,
+      "id": 2
+    },
+    {
+      "bookSlug": "przeklenstwa-artura",
+      "author": "ssss",
+      "content": "sssss",
+      "rating": 5,
+      "id": 3
+    },
+    {
+      "bookSlug": "Opiekun",
+      "author": "xxxx",
+      "content": "dfsfsfs",
+      "rating": 4,
+      "id": 4
+    }
   ]
 }

@@ -6,10 +6,9 @@
       <p class="lead">{{ site.contact.intro }}</p>
       <form class="contact__form" @submit.prevent="onSubmit">
         <label class="contact__label" for="email">Twój e-mail</label>
-        <input
+        <FormInput
           id="email"
           v-model.trim="form.email"
-          class="contact__input"
           type="email"
           name="email"
           placeholder="jan.kowalski@example.com"
@@ -17,15 +16,14 @@
           required
         />
         <label class="contact__label" for="message">Wiadomość</label>
-        <textarea
+        <FormTextarea
           id="message"
           v-model="form.message"
-          class="contact__input contact__input--textarea"
           name="message"
           rows="6"
           placeholder="Treść wiadomości…"
           required
-        ></textarea>
+        />
         <p v-if="errors.length" class="contact__errors" role="alert">
           <span v-for="error in errors" :key="error" class="contact__error-item">
             {{ error }}
@@ -136,33 +134,6 @@ async function onSubmit() {
     text-transform: uppercase;
     color: var(--c-text-faint);
     margin-top: 0.6rem;
-  }
-
-  &__input {
-    background: var(--c-surface);
-    border: 1px solid var(--c-border);
-    color: var(--c-text);
-    border-radius: 4px;
-    padding: 0.7rem 0.9rem;
-    font: inherit;
-    transition: border-color 0.2s ease;
-
-    &::placeholder {
-      color: var(--c-text-faint);
-    }
-
-    &:focus {
-      border-color: var(--c-accent);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
-
-    &--textarea {
-      resize: vertical;
-      min-height: 140px;
-    }
   }
 
   &__errors {
