@@ -26,6 +26,19 @@ function isBook(value: unknown): value is Book {
   );
 }
 
+export async function createBook(
+  apiUrl: string,
+  book: Omit<Book, 'id'>,
+): Promise<Book> {
+  const { data } = await axios.post<Book>('/books', book, {
+    baseURL: apiUrl,
+  });
+  if (!isBook(data)) {
+    throw new Error('Nieprawidłowa odpowiedź serwera.');
+  }
+  return data;
+}
+
 export async function getBooks(apiUrl: string): Promise<Book[]> {
   const { data } = await axios.get<unknown>('/books', { baseURL: apiUrl });
   if (!Array.isArray(data) || !data.every(isBook)) {

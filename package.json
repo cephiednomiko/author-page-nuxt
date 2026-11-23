@@ -10,6 +10,7 @@
     "test:seo": "node --test tests/seo.test.mjs",
     "test:contact": "node --test tests/contact.test.mjs",
     "test:comments": "node --test tests/comments.test.mjs",
+    "test:add-book": "node --test tests/add-book.test.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"

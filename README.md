@@ -33,3 +33,9 @@ komentarze osobno dla każdej książki. Przy statycznym generowaniu aplikacji
 komentarze widoczne w wygenerowanym HTML odpowiadają stanowi z czasu generowania.
 `json-server` jest rozwiązaniem demonstracyjnym: nie zapewnia moderacji ani
 walidacji zapisu po stronie serwera i nie powinien być udostępniany publicznie.
+
+Nowa książkę można dodać przez formularz na `/dodaj-ksiazke`. Dane są zapisywane
+przez `POST /books` (json-server utrwala je w tablicy `books` w `db.json`),
+a okładka ma zawsze wartość zastępczą `images/cover-book-3.svg`. Po udanym
+zapisie użytkownik wraca na stronę główną. Testy formularza uruchom przez
+`npm run test:add-book`.

@@ -8,6 +8,9 @@ export const useBooksStore = defineStore('books', {
     loaded: false,
   }),
   actions: {
+    addBook(book: Book) {
+      this.books.push(book);
+    },
     async fetchBooks(apiUrl: string) {
       if (this.loaded) return true;
 
