@@ -29,17 +29,30 @@
   </section>
 </template>
 
-<script setup>
+<script lang="ts">
 import { storeToRefs } from 'pinia';
+import { getAvailableTrips } from '~/composables/test2';
 import site from '~/data/site.json';
+import type { Trip } from '~/types/book';
 
 useSeoMeta({
   title: site.author.name,
   description: `${site.author.name} — poznaj autorkę opowieści z elementami fantastyki i odkryj jej książki.`,
 });
 
-const { books } = storeToRefs(useBooksStore());
-const { pending, error } = await useBooks();
+export default {
+  async setup() {
+    const { books } = storeToRefs(useBooksStore());
+    const { pending, error } = await useBooks();
+
+    return {
+      site,
+      books,
+      pending,
+      error,
+    };
+  },
+};
 </script>
 
 <style lang="scss" scoped>

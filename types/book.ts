@@ -13,3 +13,11 @@ export interface Book {
   excerpt: string;
   details: BookDetail[];
 }
+
+export interface Trip {
+  id: number;
+  name: string;
+  country: string;
+  price: number;
+  available: boolean;
+}
